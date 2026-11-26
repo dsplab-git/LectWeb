@@ -3,227 +3,188 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="고궁에 달이 뜨는 밤, 달빛카페의 메뉴판">
-    <title>달빛카페 | 메뉴판</title>
-
-    <script>document.documentElement.classList.add('js');</script>
+    <meta name="description" content="상명대학교 소프트웨어학과 - 흔들리지 않는 기본, AI로 넓히는 미래">
+    <meta name="theme-color" content="#0a0e13">
+    <title>소프트웨어학과 | 상명대학교</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <main class="app">
+    <a class="skip" href="#main">본문 바로가기</a>
 
-        <!-- 입장 화면: 카페 분위기 (달, 별, 고궁 지붕 위의 고양이, 연못에 비친 반영, 연잎) -->
-        <section id="hero" class="hero" aria-labelledby="hero-title">
-            <div class="hero__scene" aria-hidden="true">
-                <svg class="scene" viewBox="160 20 360 640" preserveAspectRatio="xMidYMid slice" focusable="false">
-                    <defs>
-                        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0" stop-color="#081a45"/>
-                            <stop offset="0.55" stop-color="#14407f"/>
-                            <stop offset="1" stop-color="#2a63a8"/>
-                        </linearGradient>
+    <!-- 머리글: 모든 페이지에 똑같이 넣고, 지금 페이지 링크에만 aria-current="page"를 붙인다 -->
+    <header class="header">
+        <div class="container header__inner">
+            <a class="logo" href="index.html" aria-label="상명대학교 소프트웨어학과 처음으로">
+                <span><span class="logo__path">~/software</span><span class="logo__cursor" aria-hidden="true"></span></span>
+                <span class="logo__school">상명대학교</span>
+            </a>
 
-                        <!-- 고궁 지붕과 고양이: 한 번 정의해서 본 장면과 물 반영에 함께 쓴다.
-                             좁은 화면에서 처마가 잘리지 않도록 가운데(340, 420)를 기준으로 조금 줄인다. -->
-                        <g id="palace" transform="translate(340 420) scale(.88) translate(-340 -420)">
-                            <rect x="228" y="378" width="224" height="44" fill="#07122e"/>
-                            <rect x="205" y="420" width="270" height="6" fill="#050c24"/>
-                            <path d="M180 338 C215 352 260 352 285 318 L305 296 L375 296 L395 318 C420 352 465 352 500 338 C480 372 430 378 340 378 C250 378 200 372 180 338 Z" fill="#050c24"/>
-                            <g class="glow">
-                                <rect x="244" y="386" width="52" height="30" fill="#f2c46d" opacity=".18"/>
-                                <rect x="314" y="386" width="52" height="30" fill="#f2c46d" opacity=".18"/>
-                                <rect x="384" y="386" width="52" height="30" fill="#f2c46d" opacity=".18"/>
-                                <rect x="250" y="390" width="40" height="22" rx="2" fill="#f2c46d"/>
-                                <rect x="320" y="390" width="40" height="22" rx="2" fill="#f2c46d"/>
-                                <rect x="390" y="390" width="40" height="22" rx="2" fill="#f2c46d"/>
-                                <circle cx="193" cy="346" r="4" fill="#ffd98a"/>
-                                <circle cx="487" cy="346" r="4" fill="#ffd98a"/>
-                            </g>
-                            <ellipse cx="340" cy="282" rx="11" ry="14" fill="#050b20"/>
-                            <circle cx="340" cy="262" r="8" fill="#050b20"/>
-                            <polygon class="cat-ear" points="332,260 333,249 340,255" fill="#050b20"/>
-                            <polygon points="348,260 347,249 340,255" fill="#050b20"/>
-                            <path class="cat-tail" d="M350 292 C368 294 374 278 366 268" fill="none" stroke="#050b20" stroke-width="5" stroke-linecap="round"/>
-                            <circle cx="337" cy="262" r="1.2" fill="#f2c46d"/>
-                            <circle cx="343" cy="262" r="1.2" fill="#f2c46d"/>
-                        </g>
-                    </defs>
+            <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">menu</button>
 
-                    <!-- 하늘 -->
-                    <g class="reveal" style="--d:0s">
-                        <rect x="160" y="20" width="360" height="640" fill="url(#sky)"/>
-                    </g>
+            <nav id="nav" class="nav" aria-label="주 메뉴">
+                <ul>
+                    <li><a href="about.html"><span>01</span>학과 소개</a></li>
+                    <li><a href="curriculum.html"><span>02</span>배우는 것</a></li>
+                    <li><a href="career.html"><span>03</span>진로</a></li>
+                    <li><a href="faculty.html"><span>04</span>교수진</a></li>
+                    <li><a href="activity.html"><span>05</span>학생 활동</a></li>
+                </ul>
+                <a class="nav__cta" href="http://admission.smu.ac.kr/">입학안내 ↗</a>
+            </nav>
+        </div>
+    </header>
 
-                    <!-- 별 -->
-                    <g class="reveal" style="--d:.7s" fill="#ffffff">
-                        <circle class="star s-a" cx="182" cy="60" r="1.2"/><circle class="star s-b" cx="205" cy="140" r="1"/>
-                        <circle class="star s-c" cx="240" cy="48" r="1.4"/><circle class="star s-a" cx="262" cy="110" r="1"/>
-                        <circle class="star s-b" cx="290" cy="70" r="1.2"/><circle class="star s-d" cx="312" cy="40" r="1"/>
-                        <circle class="star s-a" cx="365" cy="52" r="1.2"/><circle class="star s-c" cx="398" cy="88" r="1"/>
-                        <circle class="star s-b" cx="420" cy="45" r="1.4"/><circle class="star s-a" cx="445" cy="125" r="1"/>
-                        <circle class="star s-d" cx="472" cy="70" r="1.2"/><circle class="star s-c" cx="498" cy="52" r="1"/>
-                        <circle class="star s-b" cx="508" cy="150" r="1.4"/><circle class="star s-c" cx="190" cy="200" r="1.2"/>
-                        <circle class="star s-a" cx="215" cy="255" r="1"/><circle class="star s-d" cx="255" cy="200" r="1"/>
-                        <circle class="star s-b" cx="285" cy="250" r="1.2"/><circle class="star s-a" cx="420" cy="235" r="1"/>
-                        <circle class="star s-c" cx="462" cy="205" r="1.4"/><circle class="star s-b" cx="492" cy="255" r="1"/>
-                        <circle class="star s-a" cx="175" cy="300" r="1"/><circle class="star s-d" cx="240" cy="300" r="1"/>
-                        <circle class="star s-b" cx="400" cy="170" r="1"/><circle class="star s-d" cx="300" cy="160" r="1"/>
-                    </g>
+    <p class="notice-bar">// 임시 운영 중인 페이지예요. 정확한 정보는 <a href="https://software.smu.ac.kr/software/index.do">학과 공식 홈페이지</a>에서 확인하세요.</p>
 
-                    <!-- 달과 구름 -->
-                    <g class="reveal" style="--d:1.1s">
-                        <g class="moon-halo">
-                            <circle cx="340" cy="205" r="62" fill="#f7ecc3" opacity=".16"/>
-                            <circle cx="340" cy="205" r="92" fill="#f7ecc3" opacity=".07"/>
-                        </g>
-                        <circle cx="340" cy="205" r="32" fill="#f7ecc3"/>
-                        <circle cx="330" cy="198" r="6" fill="#efe0a8" opacity=".7"/>
-                        <circle cx="350" cy="214" r="8" fill="#efe0a8" opacity=".6"/>
-                        <g class="cloud" fill="#6f8bc4" opacity=".35">
-                            <ellipse cx="300" cy="215" rx="46" ry="9"/>
-                            <ellipse cx="325" cy="206" rx="26" ry="8"/>
-                            <ellipse cx="282" cy="208" rx="20" ry="7"/>
-                        </g>
-                    </g>
+    <main id="main">
 
-                    <!-- 강둑과 연못 -->
-                    <g class="reveal" style="--d:1.4s">
-                        <ellipse cx="165" cy="415" rx="75" ry="45" fill="#050d26"/>
-                        <ellipse cx="515" cy="418" rx="70" ry="42" fill="#050d26"/>
-                        <rect x="160" y="420" width="360" height="240" fill="#0a2358"/>
-                        <rect x="160" y="418" width="360" height="2" fill="#3d78c0" opacity=".5"/>
-                    </g>
+        <!-- 첫 화면: 왼쪽 큰 제목, 오른쪽 터미널 -->
+        <section class="hero">
+            <div class="container hero__inner">
+                <div>
+                    <p class="hero__prompt"><b>$</b> cat motto.txt</p>
+                    <h1 class="hero__title">
+                        <span>흔들리지 않는 기본,</span>
+                        <span><em>AI</em>로 넓히는 미래</span>
+                    </h1>
+                    <p class="hero__desc">
+                        탄탄한 소프트웨어 기초 위에 AI 융합 역량을 쌓아,
+                        AI를 쓰는 사람을 넘어 AI를 설계하는 엔지니어로 성장합니다.
+                    </p>
+                    <div class="hero__actions">
+                        <a class="btn btn--primary" href="curriculum.html">4년 커리큘럼 보기</a>
+                        <a class="btn btn--ghost" href="career.html">./진로 →</a>
+                    </div>
+                </div>
 
-                    <!-- 물에 비친 반영 -->
-                    <g class="reveal" style="--d:1.7s">
-                        <g transform="translate(0 840) scale(1 -1)" opacity=".38">
-                            <use class="reflection" href="#palace"/>
-                        </g>
-                    </g>
-
-                    <!-- 고궁과 고양이 -->
-                    <g class="reveal" style="--d:1.7s">
-                        <use href="#palace"/>
-                    </g>
-
-                    <!-- 물결과 연잎 -->
-                    <g class="reveal" style="--d:2.4s">
-                        <ellipse class="ripple" cx="300" cy="500" rx="30" ry="7"/>
-                        <ellipse class="ripple" style="animation-delay:-3s" cx="390" cy="470" rx="30" ry="7"/>
-                        <ellipse class="ripple" style="animation-delay:-6s" cx="255" cy="545" rx="30" ry="7"/>
-                        <g class="leaf">
-                            <ellipse cx="228" cy="520" rx="22" ry="8" fill="#2a6b5a" stroke="#4b9c84" stroke-width=".5"/>
-                            <ellipse cx="225" cy="519" rx="12" ry="4" fill="#3b8a72" opacity=".6"/>
-                        </g>
-                        <g class="leaf" style="animation-delay:-2.5s">
-                            <ellipse cx="452" cy="508" rx="18" ry="6.5" fill="#2a6b5a" stroke="#4b9c84" stroke-width=".5"/>
-                            <g transform="translate(452 505)">
-                                <ellipse cx="0" cy="-6" rx="4.5" ry="9" transform="rotate(-35)" fill="#eab4c2"/>
-                                <ellipse cx="0" cy="-6" rx="4.5" ry="9" transform="rotate(35)" fill="#eab4c2"/>
-                                <ellipse cx="0" cy="-7" rx="4.5" ry="9" fill="#f6cdd7"/>
-                            </g>
-                        </g>
-                        <g class="leaf" style="animation-delay:-4.5s">
-                            <ellipse cx="418" cy="545" rx="14" ry="5" fill="#2a6b5a" stroke="#4b9c84" stroke-width=".5"/>
-                        </g>
-                    </g>
-                </svg>
-            </div>
-
-            <!-- 제목: 글자를 넓게 벌려 네 모서리에 둔다 -->
-            <h1 id="hero-title" class="hero__title">
-                <span class="sr-only">달빛카페</span>
-                <span class="ch ch--top ch--left reveal" style="--d:3s" aria-hidden="true">달</span>
-                <span class="ch ch--top ch--right reveal" style="--d:3.3s" aria-hidden="true">빛</span>
-                <span class="ch ch--bottom ch--left reveal" style="--d:3.6s" aria-hidden="true">카</span>
-                <span class="ch ch--bottom ch--right reveal" style="--d:3.9s" aria-hidden="true">페</span>
-            </h1>
-
-            <div class="hero__cta-group reveal" style="--d:4.3s">
-                <p class="hero__sub">Moonlight Café</p>
-                <a class="hero__cta" href="#menu">메뉴 보기</a>
+                <!-- 터미널: 글자는 처음부터 들어 있고, script.js가 한 줄씩 타이핑하듯 보여 준다 -->
+                <div class="window" aria-hidden="true">
+                    <div class="window__bar">
+                        <span class="window__dots"><i></i><i></i><i></i></span>
+                        smu@software: ~
+                    </div>
+                    <div id="term" class="term">
+                        <p class="term__line"><span class="term__ps">$ </span><span class="term__cmd">whoami</span></p>
+                        <p class="term__line term__out">상명대학교 소프트웨어학과</p>
+                        <p class="term__line"><span class="term__ps">$ </span><span class="term__cmd">git log --reverse | head -1</span></p>
+                        <p class="term__line term__out">1989 전자계산학과 → 2017 소프트웨어학과</p>
+                        <p class="term__line"><span class="term__ps">$ </span><span class="term__cmd">ls tracks/</span></p>
+                        <p id="term-tracks" class="term__line term__out">ai.py  bigdata.sql  security.rs  iot.c  embedded.cpp  database.sql</p>
+                        <p class="term__line"><span class="term__ps">$ </span><span class="term__cmd">./apply --year 2027</span></p>
+                        <p class="term__line term__out"><span class="c-ok">✓</span> 입학 문의 041-550-5356</p>
+                        <p class="term__line"><span class="term__ps">$ </span><span class="term__caret"></span></p>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <!-- 메뉴판 (3단계에서 메뉴 카드를 넣는다) -->
-        <section id="menu" class="menu" aria-labelledby="menu-title">
-            <header class="menu__head">
-                <h2 id="menu-title" class="menu__title">메뉴판</h2>
-                <div class="tabs" role="tablist" aria-label="메뉴 분류">
-                    <button id="tab-drink" class="tabs__btn is-active" type="button" role="tab" aria-selected="true" aria-controls="menu-list" data-tab="drink">음료</button>
-                    <button id="tab-dessert" class="tabs__btn" type="button" role="tab" aria-selected="false" aria-controls="menu-list" tabindex="-1" data-tab="dessert">디저트</button>
+        <!-- 학과 강점: data.js의 STRENGTHS -->
+        <section class="section" aria-labelledby="why-title">
+            <div class="container">
+                <p class="section__label">// <b>01</b> why_software</p>
+                <h2 id="why-title" class="section__title">왜 상명대 소프트웨어학과인가요?</h2>
+                <p class="section__lead">이론으로 원리를 배우고, 실습으로 손에 익히고, 현장에서 써 봅니다.</p>
+                <ul id="strengths" class="strengths"></ul>
+                <a class="section__more" href="about.html">학과 소개 자세히 보기</a>
+            </div>
+        </section>
+
+        <!-- 진로 트랙: data.js의 TRACKS, COMPANIES -->
+        <section class="section" aria-labelledby="track-title">
+            <div class="container">
+                <p class="section__label">// <b>02</b> career_tracks</p>
+                <h2 id="track-title" class="section__title">원하는 진로를 골라 깊이 배워요</h2>
+                <p class="section__lead">6개의 진로 트랙(SM-CDR) 가운데 관심 분야를 정하면, 그 길에 맞는 과목을 순서대로 안내합니다.</p>
+                <ul id="tracks" class="tracks"></ul>
+                <p id="imports" class="imports"></p>
+                <a class="section__more" href="career.html">트랙별 과목과 진로 보기</a>
+            </div>
+        </section>
+
+        <!-- 학생 활동: data.js의 ACTIVITIES -->
+        <section class="section" aria-labelledby="activity-title">
+            <div class="container">
+                <p class="section__label">// <b>03</b> student_life</p>
+                <h2 id="activity-title" class="section__title">직접 만들고, 발표하고, 도전해요</h2>
+                <div class="window log">
+                    <div class="window__bar">
+                        <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                        git log --graph
+                    </div>
+                    <ol id="activities"></ol>
                 </div>
-            </header>
+                <a class="section__more" href="activity.html">학생 활동 더 보기</a>
+            </div>
+        </section>
 
-            <div id="menu-list" class="menu__list" role="tabpanel" aria-labelledby="tab-drink"></div>
+        <!-- 학과 소식: data.js의 NEWS -->
+        <section class="section" aria-labelledby="news-title">
+            <div class="container">
+                <p class="section__label">// <b>04</b> news</p>
+                <h2 id="news-title" class="section__title">학과 소식</h2>
+                <div class="window news">
+                    <div class="window__bar">
+                        <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                        tail -n 3 notice.log
+                    </div>
+                    <ul id="news"></ul>
+                </div>
+                <a class="section__more" href="https://software.smu.ac.kr/software/community/notice.do">공지사항 전체 보기</a>
+            </div>
+        </section>
 
-            <footer class="info">
-                <h2 class="info__title">달빛카페 안내</h2>
-                <dl class="info__list">
-                    <div><dt>영업시간</dt><dd>매일 11:00 – 22:00 (라스트 오더 21:30)</dd></div>
-                    <div><dt>주소</dt><dd>충남 천안시 안서동 상명대길 31</dd></div>
-                    <div><dt>전화</dt><dd>041-550-5555</dd></div>
-                </dl>
-            </footer>
+        <!-- 입학 문의 -->
+        <section class="cta" aria-labelledby="cta-title">
+            <div class="container">
+                <div class="cta__box">
+                    <div>
+                        <p class="cta__cmd"><b>$</b> contact --office 한누리관-309호</p>
+                        <h2 id="cta-title">입학이 궁금하다면 편하게 물어보세요</h2>
+                        <p>학과 사무실 <a class="cta__tel" href="tel:041-550-5356">041-550-5356</a> · 평일 09:00 – 17:30</p>
+                    </div>
+                    <a class="btn btn--primary" href="http://admission.smu.ac.kr/">입학안내 사이트 ↗</a>
+                </div>
+            </div>
         </section>
 
     </main>
 
-    <!-- 하단 주문 바: 담은 메뉴가 있을 때만 보인다 -->
-    <div id="order-bar" class="order-bar" hidden>
-        <button id="order-open" class="order-bar__btn" type="button">
-            <span class="order-bar__count">주문서 <b id="order-count">0</b></span>
-            <span class="order-bar__total"><b id="order-total">0</b>원</span>
-        </button>
-    </div>
-
-    <!-- 주문서: 담은 메뉴, 수량 조절, 합계 -->
-    <dialog id="order-sheet" class="sheet" aria-labelledby="sheet-title">
-        <div class="sheet__panel">
-            <header class="sheet__head">
-                <h2 id="sheet-title" class="sheet__title">주문서</h2>
-                <button id="sheet-close" class="sheet__close" type="button" aria-label="주문서 닫기">×</button>
-            </header>
-            <div id="sheet-body" class="sheet__body"></div>
-            <footer class="sheet__foot">
-                <div class="sheet__total"><span>합계</span><b id="sheet-total">0원</b></div>
-                <div class="sheet__actions">
-                    <button id="sheet-clear" class="btn btn--ghost" type="button">비우기</button>
-                    <button id="sheet-confirm" class="btn btn--primary" type="button">주문 확인</button>
+    <!-- 바닥글: 모든 페이지에 똑같이 넣는다 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <div>
+                    <p class="footer__name">상명대학교 소프트웨어학과</p>
+                    <p class="footer__info">
+                        (31066) 충남 천안시 동남구 상명대길 31 한누리관 309호<br>
+                        TEL 041-550-5356 · 평일 09:00 – 17:30
+                    </p>
                 </div>
-            </footer>
-        </div>
-    </dialog>
-
-    <!-- 주문 확인: 이 화면을 직원에게 보여주면 주문이 된다 (서버로 전송하지 않는다) -->
-    <dialog id="confirm-sheet" class="sheet" aria-labelledby="confirm-title">
-        <div class="sheet__panel">
-            <header class="sheet__head">
-                <h2 id="confirm-title" class="sheet__title">주문 확인</h2>
-                <button id="confirm-close" class="sheet__close" type="button" aria-label="주문 확인 닫기">×</button>
-            </header>
-            <div class="sheet__body">
-                <p class="ticket__note">직원에게 이 화면을 보여주세요.</p>
-                <div id="ticket-body"></div>
-                <p id="ticket-time" class="ticket__meta"></p>
+                <div>
+                    <h2>// 재학생 바로가기</h2>
+                    <ul>
+                        <li><a href="https://software.smu.ac.kr/software/community/notice.do">학과 공지사항</a></li>
+                        <li><a href="https://software.smu.ac.kr/software/community/sm_notice.do">상명공지</a></li>
+                        <li><a href="https://software.smu.ac.kr/software/admission/calendar.do">학사일정</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>// 관련 사이트</h2>
+                    <ul>
+                        <li><a href="http://admission.smu.ac.kr/">상명대학교 입학안내</a></li>
+                        <li><a href="https://software.smu.ac.kr/software/index.do">학과 공식 홈페이지</a></li>
+                    </ul>
+                </div>
             </div>
-            <footer class="sheet__foot">
-                <div class="sheet__total"><span>합계</span><b id="ticket-total">0원</b></div>
-                <div class="sheet__actions">
-                    <button id="confirm-back" class="btn btn--ghost" type="button">수정하기</button>
-                    <button id="confirm-new" class="btn btn--primary" type="button">새 주문 시작</button>
-                </div>
-            </footer>
+            <p class="footer__copy">임시 운영 페이지 · 내용 출처: 상명대학교 소프트웨어학과 홈페이지</p>
         </div>
-    </dialog>
+    </footer>
 
-    <!-- 담았을 때 스크린 리더에게 알려 주는 안내 -->
-    <p id="live" class="sr-only" aria-live="polite"></p>
-
+    <script src="data.js" defer></script>
     <script src="script.js" defer></script>
 </body>
 </html>
